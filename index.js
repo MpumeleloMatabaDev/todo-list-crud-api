@@ -21,7 +21,7 @@ app.get('/health', (req, res) => { //the health check endpoint(GET/health), retu
   res.json({ "status": "ok"});
 });
 
-// 2. PASTE THE STAGE 2 MOCK DATABASE AND GET ROUTES RIGHT HERE
+// Stage 2 PASTE THE STAGE 2 MOCK DATABASE AND GET ROUTES RIGHT HERE
 
 // Mock Database Array pre-filled with 3 example tasks
 let tasks = [
@@ -50,6 +50,33 @@ if (foundTask) {
   // If the task is missing, change the status code to 404!
   res.status(404).json({ error: `Task ${taskId} not found` }); // Professional 404 JSON error
 }
+});
+
+// Stage 3 POST ROUTE
+// POST /tasks - Creates a brand new task with input validation
+app.post('/tasks', (req, res) => {
+  const {title} = req.body; //Grab the title sent from the browser
+
+  // Rule: If title is missing or empty, reject it instantly!
+  if(!title || title.trim() === "") {
+    return res.status(400).json({ error: "Title is required and cnnot be empty"});
+  }
+
+  // Calculate the next free number ID
+  const newId = tasks.length + 1;
+
+  // Create the new task object (settling "done" to false automatically)
+  const newTask = {
+    id: newId,
+    title: title,
+    done: false
+  };
+
+  //Push the newly created task into our array database
+  tasks.push(newTask);
+
+  //Return the new task back to the user with a 201 Created receipt status! 
+  res.status(201).json(newTask);
 });
 
 app.listen(PORT, () => { // telling server to start listening to incoming traffic on the designated port
