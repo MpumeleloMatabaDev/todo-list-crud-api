@@ -1,0 +1,14 @@
+{
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"path": "../../../CRUD API/routes"
+		},
+		{
+			"path": "../../../CRUD API/node_modules"
+		}
+	],
+	"settings": {}
+}
