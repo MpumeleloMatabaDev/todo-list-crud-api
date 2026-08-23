@@ -79,6 +79,49 @@ app.post('/tasks', (req, res) => {
   res.status(201).json(newTask);
 });
 
+// Stage 4: full CRUD
+
+// PUT /tasks/:id - Updates a task's title or done status
+app.put('/tasks/:id', (req, res) => {
+  const taskId = Number(req.params.id);
+  const { title, done } = req.body;
+
+  const task = tasks.find((t) => t.id === taskId);
+
+  // Rule: If task doesn't exist -> 404 Not Found
+  if (!task) {
+    return res.status(404).json({ error: `Task ${taskId} not found` });
+  }
+
+  // Rule: If body has no valid properties to update -> 400 Bad Request
+  if (title === undefined && done === undefined) {
+    return res.status(400).json({ error: "Invalid or empty update body"});
+  }
+
+  // Update properties if provided
+  if (title !== undefined) task.title = title;
+  if (done !== undefined) task.done = done;
+
+  res.json(task);
+});
+
+// DELETE /tasks/:id - Removes a task completely
+app.delete('/tasks/:id', (req, res) => {
+  const taskId = Number(req.params.id);
+  const taskExists = tasks.some((t) => t.id === taskId);
+
+  // Rule: If task doesn't exist -> 404 Not Found
+  if (!taskExists) {
+    return res.status(404).json({ error: `Task ${taskId} not found` });
+  }
+  
+  // Filter out the task
+  tasks = tasks.filter((t) => t.id !== taskId);
+
+  // Status 204 means success with nothing left to say (empty body)
+  res.status(204).send();
+});
+
 app.listen(PORT, () => { // telling server to start listening to incoming traffic on the designated port
   console.log(`Server is happily running on http://localhost:${PORT}`);
 });
