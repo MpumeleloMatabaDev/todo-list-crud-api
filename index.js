@@ -1,11 +1,19 @@
 //Stage 0 starts
 import express from 'express'; //Call the Express framework tool from node modules so we can use it
+import swaggerUi from 'swagger-ui-express';
+import fs from 'fs'; // Built-in Node tool to read files
+
+// Read openapi.json file map cleanly
+const swaggerDocument = JSON.parse(fs.readFileSync('./openapi.json', 'utf8'));
 
 const app = express(); // Initialize server application object
 const PORT = 3000; // define our door number (Port 3000)
 
 
 app.use(express.json()); // telling Express to automatically parse incoming JSON data blocks
+
+//Serve the interactive documentation playground at /docs
+app.use('/docs', swaggerUi.serve, swaggerUi.setup(swaggerDocument));
 
 //Stage 1 starts
 app.get('/', (req, res) => { // the endpoint(GET/), sends backa JSON object describing your new project
